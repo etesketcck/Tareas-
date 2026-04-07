@@ -1,0 +1,146 @@
+---
+title: intra e inter 
+author: Nicolas David Valderrama Fonseca
+date: "2026-04-02"
+format:
+  html:
+    theme: 
+      light: flatly
+      dark: darkly
+    toc: true
+    toc_float: true
+    number-sections: true
+    code-fold: show
+    code-tools: true
+    code-copy: hover
+    code-overflow: wrap
+    embed-resources: true
+reference-location: margin
+warning: false
+df-print: kable
+lang : es
+---
+
+## Ejercicio en clase
+
+### datos
+
+Estos fueron los datos presentados en el salon de clase, se le pidio a los estudiantes hallar la intervarianza y la intra-varianza de esos vectores.
+
+```{r}
+amanecer <- c(4.0 , 3.5, 3.8, 3.6, 4.1)
+tarde <- c(3.8, 3.5, 3.0, 2.9)
+noche <- c(3.1, 2.5, 2.6)
+
+```
+
+### Números de datos
+
+```{r}
+length(amanecer)
+
+```
+
+```{r}
+length(tarde)
+```
+
+```{r}
+length(noche)
+```
+
+```{r}
+Valor <- c(length(amanecer), length(tarde), length(noche))
+```
+
+Lo que se hizo fue usar el comando length() que muestra el numero de elementos en el vector, entonces podemos ver que en la mañana hay 5 elementos, en la tarde tenemos 4 y por ultimo en la noche tenemos 3. Para luego crear un nuevo vector que nos va ayudar a sacar el promedio ponderado junto con la intervarianza y la intra-varianza.
+
+### Medias de los vectores
+
+$$
+\large \bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n}
+$$
+
+```{r}
+mean(amanecer)
+```
+
+```{r}
+mean(tarde)
+```
+
+```{r}
+mean(noche)
+```
+
+```{r}
+media <- c(mean(amanecer), mean(tarde), mean(noche))
+```
+
+Lo que se hizo aqui fue sacar las medias de todos los valores que habian que cada vector, y esto nos da un valor central entre los vectores, entonces los promedios nos dieron que en la mañana es de 3.8, se puede decir que en general las mejores notas estan en la mañana, luego va la tarde con un promedio de 3.3, por ultimo la noche que tiene un promedio de 2.73 periodico, donde podemos observar que las peores notas se encuentran en la noche. Por ultimo creamos un vector para facilitar el proceso de sacar la intra y la inter.
+
+### varianza
+
+$$Var(X) = \frac{\sum (x_i - \bar{x})^2}{n}$$
+
+```{r}
+var(amanecer)
+```
+
+```{r}
+var(tarde)
+```
+
+```{r}
+var(noche)
+```
+
+```{r}
+varianza <- c(var(amanecer),var(tarde), var(noche))
+```
+
+La varianza se saca gracias a un comando var() y el vector ,cuando el valor sea cercano a 0 significa que no hay tanta dispersión entre los datos, y si el valor es más alto significa que los datos se alejan demasiado. entonces podemos analizar que en la mañana lo datos tienen una dispersión baja, significando que no se separan tanto, ya en la tarde y la noche se van separando lsos datos uno de los otros pero donde se evidencia mayor dispersión es en la tarde. Además de eso creamos un vector que junte todos las varianzas.
+
+### Media ponderada de los vectores
+
+$$bar{x}_p = \frac{\sum (x_i \cdot w_i)}{\sum w_i}$$
+
+```{r}
+ media_ponderada <- weighted.mean(media,Valor)
+```
+
+```{r}
+media_ponderada
+```
+
+La media ponderada se saca gracias al comando weighted.mean() junto a las dos variables que necesitamos, usamos los vectores anteriormente creados para facilitar el proceso, trendremos que sacar un promedio ponderado ya que vimos que los vectores tienen un numero de datos diferentes por ende los porcentajes o el peso cambia y no es el mismo para ambos casos, y como vemos el promedio es de 3.3, entonces la notas se ubican por este punto.
+
+### Intervarianza
+
+$$\text{Intervarianza} = \frac{\sum w_i \cdot (\bar{x}_i - \bar{x}_p)^2}{\sum w_i}$$
+
+```{r}
+intervarianza <- sum(Valor * (media - media_ponderada)^2) / sum(Valor)
+```
+
+```{r}
+intervarianza
+```
+
+La intervarianza es la varianza de los promedios, entonces el valor que hayamos es la varianza de las medias que ya habiamos sacado, la intervarianza nos dio 0.18, lo que significa que los valores no estan ni tan cerca, ni tan alejados, pero si existe una dispersión justa entre ellos.
+
+### Intra-varianza
+
+$$\text{Intravarianza} = \frac{\sum w_i \cdot s_i^2}{\sum w_i}$$
+
+```{r}
+intravarianza <- weighted.mean(varianza,Valor)
+```
+
+```{r}
+intravarianza
+```
+
+La intra-varianza es la media de las varianzas, que indica que tan dispersos estan los datos dentro de cada grupo, eso significa que los datos de cada turno son bastantes parecidos entre ellos por que la intravarianza nos dio 0.1129167, entonces no se alejan mucho del promedio ya antes encontrado.
+
+Ademas con la intra y la inter podemos sacar otra conclusión.A l comparar esto con la intervarianza de 0.18, que mide qué tan diferentes son los turnos entre sí, se puede concluir que como la inter es mayor que la intra, las diferencias que existen no son casualidad, sino que el turno de la mañana si tiene un efector sobre los valores, siendo el amanecer el turno con valores más altos y la noche con los más bajos.

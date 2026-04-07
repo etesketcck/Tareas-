@@ -1,0 +1,252 @@
+---
+title: Dplyr 
+author: Nicolas David Valderrama Fonseca
+date: "2026-04-02"
+format:
+  html:
+    theme: 
+      light: flatly
+      dark: darkly
+    toc: true
+    toc_float: true
+    number-sections: true
+    code-fold: show
+    code-tools: true
+    code-copy: hover
+    code-overflow: wrap
+    embed-resources: true
+reference-location: margin
+warning: false
+df-print: kable
+lang : es
+---
+
+```{r}
+library(dplyr)
+library(gapminder)
+library(DT)
+```
+
+```{r}
+data(gapminder, package = "gapminder")
+
+```
+
+## Exercises
+
+### 
+
+seleccionar solo las columnas pais, año y la esperanza de vida usando las librerias de dplyr y pagminder junto el operado de tuberiía %\>%.
+
+```{r}
+gapminder %>% select(country, year , lifeExp)  %>% datatable()
+```
+
+Lo que se hizo fue usar el comando select() el cual permite seleccionar las columnas completas que queremos separando las demas variables y dejando solamente las que queremos para hacer su respectivo análisis.
+
+### 
+
+Filtrar el conjunto de datos para que muestre solamente los datos del año 2007 .
+
+```{r}
+gapminder %>% filter(year==2007)  %>% datatable()
+```
+
+Lo que se hizo con el gapminder fue usar el comando filter el cual nos permite extraer filas del dataframe con la condición que nosotros coloquemos la cual fue todos los datos con todas las variables registradas solamente en el 2007
+
+### 
+
+Filtrar el conjunto de datos solamente para lso países de Asia
+
+```{r}
+gapminder %>% filter(continent=="Asia")  %>%  datatable()
+```
+
+Lo que se hizo aqui fue algo parecido en el anterior punto se uso el mismo filter() y en vez de poner el año, pusimos el contienente que nos importaba el cual era asia, asi nos iba a dar todos los datos que estuvieran en el continente asiatico
+
+### 
+
+seleccionar las filas donde la esperanza de vida sea mayor a 70 años
+
+```{r}
+gapminder %>%  filter(lifeExp>70)  %>%  datatable()
+```
+
+Para esta tabla usamos el mismo comando de antes el filter() el cual nos da las filas que necesitamos, ponemos nuestra variable y el requisito que queremos que apareza el cual la esperanza de vida sea mayor a los 70 años
+
+### 
+
+Ahora organizar los el conjunto de datos con la variable esperanza de vida en un orden ascendente
+
+```{r}
+gapminder %>% arrange(lifeExp)  %>% datatable()
+```
+
+Para solucionar el punto tenemos que usar el comando arrange el cual ayuda a reordenar las filas de las base de datos, reorganiza la filas de tal manera que ponga los datos minimos a los maximos dependiendo de la esperanza de vida
+
+### 
+
+Ordenar el conjunto de datos por el gdpPercap en un orden descendente
+
+```{r}
+gapminder %>% arrange(desc(gdpPercap))  %>% datatable() 
+```
+
+Lo que se hizo fue poner el mismo comando de arrange pero antes de poner la variable tenemos que especificar que tiener que ir en un orden descendente usando el comando desc y poniendo parentesis antes del comando y colocando doble al final, asi entera que tenga que hacerlo de esa forma y no de una forma ascendente.
+
+### 
+
+crear una nueva columan llamada gdp_total el cual sea el resultado de la multiplicación entre gdpPercap y pop
+
+```{r}
+gapminder %>% mutate(gdptotal= gdpPercap * pop)  %>% datatable()
+```
+
+Aqui tenemos que usar un nuevo comando el cual es mutate que crea nuevas funciones a partir de unas ya existente entonces se usa el comando mutate, se nombra la nueva variable y demas la razón , la cual es la multiplicación de dos variables ya existente en nuestra base de datos
+
+### 
+
+Filtra los paises con población mayor a 100 millones en 2007
+
+```{r}
+gapminder %>% filter(pop>100000000,year==2007)  %>% datatable()
+```
+
+Lo que se usa es el comando filter() de nuevo pero ahora toca filtrar dos variables lo que se hace es poner una coma para que no exista problemas y sepa que tiene que buscar junto a esas dos variables al mismo tiempo
+
+### 
+
+seleciona los países de europa y muestra solo el pais y gdpPercap
+
+```{r}
+gapminder %>% filter(continent =="Europe") %>% select(country,gdpPercap)  %>% datatable()
+```
+
+Lo que se hizo fue usar primero el filter() que nos diera los paises solo del continente europeo para usar el comando select() que nos selecciona las columnas de un tibble, el cual nos debe dar solo los paises y el PIB, donde gracias a la tabla podemos analizar quien tiene peor PIB es albania
+
+### 
+
+Calcula la esperanza de vida promedio para cada continente
+
+```{r}
+gapminder %>% group_by(continent) %>%  summarise(avg_lifeExp =  mean(lifeExp))  %>%
+  datatable()
+```
+
+Lo que se hace es usar el group_by() que agrupa los datos según la variables , entonces se usa el summarise que nos da el resumen de los datos , luego se usa el avg_lifeExp que nos da el nuevo nombre de la variable signficando el promedio de la esperanza de vida que esa variable va a ser igual a la mediana de la esperanza de vida según el continente. Podemos observar que en oceania existe una esperanza de vida muy alta mientras que en africa se ve la esperanza de vida más baja.
+
+### 
+
+Calcular el PIB per cápita promedio para cada continente continente
+
+```{r}
+gapminder %>% group_by(continent,year) %>% summarise(avg_gdpPercap = mean(gdpPercap))  %>%  datatable()
+```
+
+Lo que se hace es usar el group_by() que agrupa los datos según la variables, las cuales son continente y el año, para hacer el summarise que es el resumen de todos los datos, despues crear la nueva variable con avg_gdpPercap que esta nueva variable va a ser igual a la media del gpdPercap o el PIB, esto nos ayudaria para observar que continente tuvo mejor PIB y en que año
+
+### 
+
+Encontrar la esperanza de vida maxima para cada continente
+
+```{r}
+gapminder %>% group_by(continent) %>% summarise(max_lifeExp = max(lifeExp))  %>%
+  datatable()
+
+```
+
+Se usa de nuevo el group_by para agrupar los datos segun la variable que vamos a usar, se coloca el summarise que nos ayuda a organizar y resumir todos los datos para poner el comando max\_ que encuentra el valor maximo entonces, entonces no va a dar la esperanza de vida maxima de cada continente para analiza que la mayor esperanza de vida la tiener Asia y la menor Africa.
+
+### 
+
+Cuenta cuantos paises hay en cada continente
+
+```{r}
+gapminder %>% group_by(continent) %>%  summarise(n_countries = n_distinct(country))  %>% datatable()
+
+```
+
+Se usa de nuevo el group_by para agrupar los datos segun el numero de paises que hay en continente se poner el summarise con la n, que siempre representa en numero de paises, y el n_distinct que nos ayuda para contar valores diferentes, que no repita. Entonces podemos ver que el continente con más paises es africa y el que menos paises tiene es oceania en esta base de datos.
+
+### 
+
+Calcular la población total por continente sumando todos los registros.
+
+```{r}
+gapminder %>% group_by(continent) %>% summarise(total_pop = sum(pop))  %>% datatable()
+```
+
+Se usó group_by() para agrupar por continente y el summarise() con el comando sum() que suma todos los valores de la columna pop dentro de cada grupo
+
+### 
+
+Calcular la esperanza de vida promedio por año únicamente para los países de América.
+
+```{r}
+gapminder %>% filter(continent == "Americas") %>% group_by(year) %>% summarise(avg_lifeExp = mean(lifeExp))  %>% datatable()
+
+```
+
+Primero se filtró con filter() para quedarse solo con los países del continente americano, luego se agrupó por año con group_by() y se calculó el promedio de la esperanza de vida con summarise() y mean(). Esto nos permite ver cómo cambió la esperanza de vida en América a lo largo del tiempo, donde se nota que los países americanos fueron viviendo cada vez más años conforme pasaba el tiempo, pasando de valores más bajos en 1952 a valores notablemente más altos en 2007.
+
+### 
+
+mostrar los 10 paises con mayor PIB per cápita en el año 2007
+
+```{r}
+gapminder %>%  filter(year == 2007) %>%  arrange(desc(gdpPercap)) %>% slice_head(n = 10)  %>% datatable()
+
+```
+
+lo que se hizo primero fue filtrar el año con el comando filter() luego con el comando arrange de forma descente reafirmando eseo que muestre primero los mayores de la variables PIB para luego con el slice_head(n=10) solo nos muestre los primeros 10 datos para poder analizar solo esos. y mostrar los paises más ricos en el año 2007 gracias a su PIB.
+
+### 
+
+Encontrar el país con mayor esperanza de vida en cada año.
+
+```{r}
+gapminder %>% group_by(year) %>% slice_max(lifeExp, n = 1)  %>% datatable()
+```
+
+Se agrupó por año con group_by() y se usó slice_max() que dentro de cada grupo selecciona la fila con el valor más alto de lifeExp. El comando f n = 1 indica que solo queremos el primer lugar por grupo. Esto nos permite ver qué país lideró la esperanza de vida en cada año registrado, observando cómo Japón domina los años más recientes.
+
+### 
+
+Calcular la mediana del PIB per cápita para cada continente.
+
+```{r}
+gapminder %>%  group_by(continent) %>%  summarise(median_gdpPercap = median(gdpPercap))  %>% datatable()
+```
+
+Se usó group_by() para agrupar por continente y el summarise() con el comando median() que calcula la mediana, la cual es más fuerte que el promedio ya que no se ve afectada por valores extremos. Esto nos da una mejor representación del PIB típico en cada continente, donde Oceanía y Europa presentan las medianas más altas y África la más baja.
+
+### 
+
+Calcular el cambio en la esperanza de vida entre 1952 y 2007 para cada país.
+
+```{r}
+gapminder %>%filter(year %in% c(1952, 2007)) %>% select(country, year, lifeExp) %>% tidyr::pivot_wider(names_from = year, values_from = lifeExp) %>% mutate(change_lifeExp = `2007` - `1952`)  %>% datatable()
+```
+
+Este punto es más complejo ya que combina varios comandos. Primero se filtraron solo los años 1952 y 2007 con filter() y %\>%, luego se seleccionaron las columnas relevantes con select(). Después se usó pivot_wider() del paquete tidyr para transformar la tabla de formato largo a ancho, creando una columna por cada año. Finalmente se usó mutate() para calcular la diferencia entre ambos años. Esto nos muestra cuánto mejoró la esperanza de vida en cada país durante ese período.
+
+### 
+
+Identificar los 5 países con mayor crecimiento en PIB per cápita entre 1952 y 2007.
+
+```{r}
+gapminder %>% filter(year %in% c(1952, 2007)) %>% select(country, year, gdpPercap) %>% tidyr::pivot_wider(names_from = year, values_from = gdpPercap) %>% mutate(change_gdp = `2007` - `1952`) %>% arrange(desc(change_gdp)) %>% slice_head(n = 5)  %>%  datatable()
+```
+
+Similar al punto anterior, se filtró por los años extremos, se transformó la tabla con pivot_wider() y se calculó la diferencia con mutate(). Adicionalmente se ordenó de mayor a menor con arrange(desc()) y se usó slice_head(n = 5) para mostrar solo los 5 países con mayor crecimiento en su PIB per cápita. Esto nos revela qué economías tuvieron el mayor desarrollo económico durante la segunda mitad del siglo XX.
+
+### 
+
+Crea una secuencia de pasos (pipeline) que: Filtre los datos para el año 2007.,Agrupe los datos por continente, Calcule la esperanza de vida promedio..Ordene los resultados de mayor a menor.
+
+```{r}
+gapminder %>% filter(year == 2007) %>% group_by(continent) %>% summarise(avg_lifeExp = mean(lifeExp)) %>% arrange(desc(avg_lifeExp))  %>% datatable()
+
+```
+
+Primero se filtraron los datos del año 2007 con filter(), luego se agruparon por continente con group_by(), después se calculó el promedio de la esperanza de vida con summarise() y mean(), y finalmente se ordenaron los resultados de mayor a menor con arrange(desc()). De esta manera podemos ver qué continente tenía la mayor esperanza de vida en 2007, donde Oceanía y Europa se encuentran en los primeros lugares mientras que África aparece con el valor más bajo.

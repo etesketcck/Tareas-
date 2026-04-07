@@ -1,0 +1,877 @@
+---
+title: GGplot2
+author: Nicolas David Valderrama Fonseca
+date: "2026-04-02"
+format:
+  html:
+    theme: 
+      light: flatly
+      dark: darkly
+    toc: true
+    toc_float: true
+    number-sections: true
+    code-fold: show
+    code-tools: true
+    code-copy: hover
+    code-overflow: wrap
+    embed-resources: true
+reference-location: margin
+warning: false
+lang : es
+---
+
+## Exercise students
+
+```{r}
+library(ggplot2)
+students <- data.frame(
+  id = 1:20,
+ hours_study = c(2,3,4,5,6,3,4,7,8,5,6,7,3,2,9,10,4,6,8,5),
+ score = c(50,55,65,70,75,60,66,80,85,72,74,78,58,52,90,95,67,76,88,73),
+ gender = rep(c("Male","Female"), 10),
+ major = rep(c("Engineering","Business","Arts","Science"),5))
+```
+
+### basic plot
+
+-   Crear un **gráfico de dispersión** de **horas de estudio vs puntaje**.
+
+<!-- -->
+
+-   Cambiar el **color de todos los puntos a azul**.
+
+<!-- -->
+
+-   Asignar la **variable género al atributo de color**.
+
+<!-- -->
+
+-   **Aumentar el tamaño de los puntos**.
+
+<!-- -->
+
+-   **Agregar un título al gráfico**.
+
+```{r}
+ggplot(students) +  geom_point(aes(x=hours_study, y = score))
+```
+
+En este gráfico de punto donde se analiza los puntajes segun sus horas de estudio pordemos analizar que existe una relación directamente proporcional, donde a más horas de estudio mayor sera el puntaje y viceversa.
+
+```{r}
+ggplot(students) + aes(x=hours_study, y=score) + geom_point(color='blue') 
+```
+
+Este gráfico es el mismo que el anterior, un grafico de puntos donde se analizan puntajes segun las horas de estudio y el cambio que se la hace es en el color de los puntos, donde pasan a ser azules.
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender))
+```
+
+En esta gráfica de punto se analiza una tercera variable, el grafico es un analisis del puntaje segun las horas de estudio y el genero de las personas, donde podemos observar que el mejor puntaje lo teine una mujer con 10 horas de estudio y le siguen dos hombres. y el peor puntaje lo tiene un hombre con dos horas de estudio.
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3)  
+```
+
+En esta gráfica se mantiene el mismo análisis solo se cambia los tamaños de los puntos para que facilite la visualización y su interpretación.
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3) + ggtitle('score vs hours_study') + theme(plot.title = element_text(face = "bold", colour = "steelblue")) + theme_dark()
+```
+
+En este gráfico de puntos se agrega un título y se aplica el tema oscuro (theme_dark)
+
+### Labels and themes
+
+-   Agregar **etiquetas para el eje X y el eje Y**.
+
+<!-- -->
+
+-   Usar el tema **`theme_minimal()`**.
+
+<!-- -->
+
+-   **Centrar el título**.
+
+<!-- -->
+
+-   **Cambiar el tamaño del texto de las etiquetas de los ejes**.
+
+<!-- -->
+
+-   **Eliminar la leyenda**.
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3) + ggtitle('score vs hours_study') + theme(plot.title = element_text(face = "bold", colour = "steelblue")) + theme_dark() + labs(x="horas de estudio", y= "puntaje del 1 al 100")
+```
+
+En este gráfico se agrega unas etiquetas a los ejes de las variables de la grafica lo que hice fue traducir el nombre de las bariables y ponerlo como etiquetas para su interpretación
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3) + ggtitle('score vs hours_study') + theme_minimal() + labs(x="horas de estudio", y= "puntaje del 1 al 100") + theme(plot.title = element_text(face = "bold", colour = "steelblue"))
+```
+
+En estos gráficos se mantiene el mismo analisis pero se cambia el fondo o el theme a theme_minimal para que se vea mejor la grafica de una manera estetica
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3) + ggtitle('score vs hours_study') +  theme_minimal() + labs(x="horas de estudio", y= "puntaje del 1 al 100") + theme(plot.title = element_text(hjust = 0.5)) 
+```
+
+en este gráfico lo que hace es centrar el titulo de la gráfica con en comando hjust= 0.5, lo cual mejora la estetica del gráfico.
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3) + ggtitle('score vs hours_study') +  theme_minimal() + labs(x="horas de estudio", y= "puntaje del 1 al 100") + theme(plot.title = element_text(hjust = 0.5)) + theme(axis.text.x = element_text(size = 9), axis.text.y = element_text(size = 9))
+```
+
+En este otro gráfico se ajusta el tamaño de los ejes como etiquetas, lo cual permite un control de los tamaños de la gráfica y ajusta el texto.
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3) + ggtitle('score vs hours_study') +  theme_minimal() + labs(x="horas de estudio", y= "puntaje del 1 al 100") + theme(plot.title = element_text(hjust = 0.5)) + theme(axis.text.x = element_text(size = 9), axis.text.y = element_text(size = 9)) + theme(legend.position = "bottom",   
+    legend.title = element_text(size = 14, face = "bold"),  
+    legend.text = element_text(size = 12))
+```
+
+En este gráfico se uso el comando legends lo que permite reubicar a la parte inferior del gráfico la variable gender, generando más espacio y organización a las variables.
+
+### Labels and themes
+
+-   Agregar una **línea de regresión usando `geom_smooth()`**.
+
+<!-- -->
+
+-   Cambiar el **color de la línea de regresión**.
+
+<!-- -->
+
+-   Crear un **diagrama de caja (boxplot) del puntaje según el género**.
+
+<!-- -->
+
+-   Crear un **histograma del puntaje**.
+
+<!-- -->
+
+-   Cambiar el **número de intervalos (bins) en el histograma**.
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3) + ggtitle('score vs hours_study') +  theme_minimal() + labs(x="horas de estudio", y= "puntaje del 1 al 100") + theme(plot.title = element_text(hjust = 0.5)) + theme(axis.text.x = element_text(size = 9), axis.text.y = element_text(size = 9)) + theme(legend.position = "bottom",   legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12)) + geom_smooth(aes(x=hours_study, y=score)) 
+```
+
+Lo que se implementa en este gráfico es una linea de regresión de color azul con el comando geom_smooth lo que permite ver de forma visual la tendencia positiva entre las horas de estudia y los puntajes obtenido por los estudiantes .
+
+```{r}
+ggplot(students)+ geom_point(aes(x=hours_study, y=score, color= gender), size=3) + ggtitle('score vs hours_study') +  theme_minimal() + labs(x="horas de estudio", y= "puntaje del 1 al 100") + theme(plot.title = element_text(hjust = 0.5)) + theme(axis.text.x = element_text(size = 9), axis.text.y = element_text(size = 9)) + theme(legend.position = "bottom",   legend.title = element_text(size = 14, face = "bold"), legend.text = element_text(size = 12)) + (aes(x=hours_study, y=score)) + geom_smooth(color="red")
+```
+
+En el gráfico solo se cambio el color de la linea de regresión con el comando color dentro del parentesis del geom_smooth() y el nombre del color en comillas
+
+```{r}
+ggplot(students)+ geom_boxplot(aes(x=score,y=gender)) + ggtitle('gender vs score') +   theme_minimal()+ theme(plot.title = element_text(hjust = 0.5))
+```
+
+En este se pasa de un diagrama de puntos a una caja de bigotes donde se compara los puntajes según su género, la distribución nos permite comparar la diferencia de los puntajes entre hombres y mujeres.
+
+```{r}
+ggplot(students, aes(x =  score)) + geom_histogram() + ggtitle('distribución de los puntajes ') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.5))
+
+```
+
+En el histograma podemos ver la distribución de los puntajes de los estudiantes, donde podemos observar que los puntajes van de 50 a 95, y los puntajes que más se repiten son entre los puntajes 65 y 75.
+
+```{r}
+ggplot(students, aes(x =  score)) + geom_histogram(bins=25 )  + ggtitle('distribución de los puntajes ') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.5))
+```
+
+Aqui en este histograma lo que se hizo fue aumentar el número de intervalos a 25, con el comando bins, permitiendo una mejor visualización de la distribución.
+
+### Faceting
+
+-   Crear **gráficos de dispersión separados (facetados) según la carrera o especialidad (major)**.
+
+<!-- -->
+
+-   Usar **`facet_wrap()`**.
+
+<!-- -->
+
+-   Usar **`facet_grid()` con género y carrera (major)**.
+
+```{r}
+ggplot(students) +  geom_point(mapping = aes(x = hours_study, y = score, color = major)) + facet_wrap(~ major, scales = "fixed") + ggtitle('Distribución de los puntajes y horas de estudio segun el pregrado  ') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.5))
+```
+
+En este gráfico de dispersión se separo el análsis por pregrados gracias al comando facet_wrap, cada recuadro representa la carrera y en los ejes estan las variables puntajes junto a las horas de estudio, podemos analizar que los mejores puntajes los puden tener los de ciencia y los de artes con más horas de estudio y mejores puntajes que los de negocio e ingenieria.
+
+```{r}
+ggplot(students) + aes(x=hours_study,y=score) + geom_point() +facet_grid(major ~ gender) + ggtitle('Distribución de los puntajes y de las horas de estudio segun el generó y pregrado ') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.1))
+```
+
+En este gráfico de dispersión se ponen las cuatro variables: horas de estudio, puntajes,carreras y género. Donde podemos encontrar que en artes e ingeniería no hay mujeres en la carrera. y en las carreras de ciencias y negocios no hay hombres. y por ultimo podemos ver que los mejores puntajes lo tienen los hombres que estan en artes.
+
+### Aesthetic customization
+
+19. Cambiar la **forma de los puntos según la carrera (major)**.
+
+20. Crear un **gráfico de dispersión con:** **color = género** **tamaño = puntaje** **agregar línea de regresión** **usar el tema minimal (`theme_minimal()`)**.
+
+```{r}
+ggplot(students) + aes(x=hours_study,y=score, shape=major) +  geom_point() +facet_grid(major ~ gender) + ggtitle('Distribución de los puntajes y horas de estudio segun su generó junto a su pregrado  ') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.2)) 
+```
+
+En este gráfico se le dan formas a la variable de carreras donde permite una mejor visualización de los datos pero sigue con el mismo análisis de los datos
+
+```{r}
+ggplot(students, aes(x = hours_study, y = score, shape = major, color = major)) +geom_point(size = 7) + geom_smooth() +facet_wrap(~ major ~gender,   scales = "fixed") + ggtitle("Distribución de los puntajes y horas de estudio según el pregrado") +theme_minimal() + theme(plot.title = element_text(hjust = 0.5))
+```
+
+En este gráfico se aumenta el tamaño de los puntos a 7 y se asignan tanto el color como la forma según la carrera que estudian.
+
+## Exercise:Business data visualization with ggplot2
+
+```{r}
+sales <- data.frame(
+ month = rep(month.abb[1:12], 4),
+ region = rep(c("North","South","East","West"), each = 12),
+ Sales = c(
+ 120,130,125,140,150,160,170,165,155,145,135,125,
+ 100,110,105,120,130,135,140,138,132,125,118,110,
+ 90,95,100,110,115,120,125,123,118,112,105,98,
+ 80,85,88,95,100,105,110,108,102,97,90,85
+ ),
+ marketing_spend = c(
+ 20,22,21,23,25,26,28,27,26,24,23,22,
+ 18,19,18,20,22,23,24,23,22,21,20,19,
+ 15,16,17,18,19,20,21,20,19,18,17,16,
+ 12,13,14,15,16,17,18,17,16,15,14,13
+ ),
+ employees = rep(c(50,45,40,35), each = 12))
+```
+
+### Basic visualization
+
+-   Crear un **gráfico de dispersión de gasto en marketing vs ventas**.
+
+<!-- -->
+
+-   Cambiar el **color de los puntos a verde oscuro**.
+
+<!-- -->
+
+-   Asignar la **variable región al color**.
+
+<!-- -->
+
+-   **Aumentar el tamaño de los puntos**.
+
+<!-- -->
+
+-   Agregar el **título del gráfico: “Ventas vs Inversión en Marketing”**.
+
+```{r}
+ggplot(sales) + geom_point(aes(x = marketing_spend, y = Sales))
+
+```
+
+Un gráfico de dispersión donde se compara las ventas según los gastos en marketing podemos ver que tambien es una relación directamente proporcional, cuando mayor sea los gastos en marketing mejor seran las ventas.
+
+```{r}
+ggplot(sales) + aes(x=marketing_spend, y=Sales) + geom_point(color='darkgreen')
+```
+
+Es el mismo gráfico que el pasado solo que en la función geom_point(() se le agrega en el parentesis el color dark green en comillas para que coloree todos los puntos de ese color.
+
+```{r}
+ggplot(sales) + geom_point(aes(x=marketing_spend, y=Sales,color=region))
+```
+
+En este gráfico se añade una variable la cual es la región, y dependiendo de la región toma un color entonces la gráfica se tomar como la dispersión de las ventas según los gastos en marketing y la región, la región con mejores ventas es el norte y con peores ventas es el oeste.
+
+```{r}
+ggplot(sales) + geom_point(aes(x=marketing_spend, y=Sales,color=region),size=4)
+```
+
+Lo que se hizo en este gráfica es aumentar el tamaño de los puntos en la gráfica de dispersión con el comando size=() y el tamaño que queremos en nuestra gráfica
+
+```{r}
+ggplot(sales) + geom_point(aes(x=marketing_spend, y=Sales,color=region),size=3)+ ggtitle(' Sales vs Marketing_investment' )
+```
+
+En esta gráfica lo que hacemos es añadir un titulo con el comando ggtitle() y el titulo tiene que ir en comillas para que corra el codigo.
+
+### Labels and themes
+
+-   Agregar etiquetas a los ejes.
+
+<!-- -->
+
+-   Usar tema minimalista.
+
+<!-- -->
+
+-   Centrar el título.
+
+<!-- -->
+
+-   Cambiar el tamaño del texto de los ejes.
+
+<!-- -->
+
+-   Colocar la leyenda en la parte inferior
+
+```{r}
+ggplot(sales) + geom_point(aes(x=marketing_spend, y=Sales,color=region),size=3)+ ggtitle(' Sales vs Marketing_investment' ) + labs(x=' gastos en  marketing' , y=' ventas')
+```
+
+En estos gráficos se mantiene el mismo analisis pero se le colocan etiquetas a los ejes X y Y, lo cual la etiqueta que les puse es la traducción de las variables
+
+```{r}
+ggplot(sales) + geom_point(aes(x=marketing_spend, y=Sales,color=region),size=3)+ ggtitle(' Sales vs Marketing_investment' ) + labs(x=' envios de marketing' , y=' ventas') + theme_minimal()
+```
+
+En esta gráfica se agrego un theme para una mejor visualización de los datos y que se vea mejor esteticamente con el comando theme_minimal, y minimal el cual es el tipo de theme que le pusimos.
+
+```{r}
+ggplot(sales) + geom_point(aes(x=marketing_spend, y=Sales,color=region),size=3)+ ggtitle(' Sales vs Marketing_investment' ) + labs(x=' envios de marketing' , y=' ventas') + theme_minimal() + theme(plot.title = element_text(hjust = 0.5))
+```
+
+En este gráfico solo se centro el titulo de la gráfica gracias al comando hjust=0.5. haciendo que el titulo se vea mejor.
+
+```{r}
+ggplot(sales) + geom_point(aes(x=marketing_spend, y=Sales,color=region),size=3)+ ggtitle(' Sales vs Marketing_investment' ) + labs(x=' envios de marketing' , y=' ventas') + theme_minimal() + theme(plot.title = element_text(hjust = 0.5)) + theme(axis.text.x = element_text(size = 12), axis.text.y = element_text(size = 12))
+
+```
+
+En este gráfico se aumenta el tamaño del texto de los ejes a 12, mejorando la legibilidad de las escalas numéricas tanto en el eje horizontal como en el vertical.
+
+```{r}
+ggplot(sales) + geom_point(aes(x=marketing_spend, y=Sales,color=region),size=3)+ ggtitle(' Sales vs Marketing_investment' ) + labs(x=' envios de marketing' , y=' ventas') + theme_minimal() + theme(plot.title = element_text(hjust = 0.5))+theme(axis.text.x = element_text(size = 12), axis.text.y = element_text(size = 12))+  theme(legend.position = "bottom")
+```
+
+En este gráfico se reubica la leyenda en la parte inferior, liberando espacio visual en el área del gráfico y facilitando la identificación de cada región.
+
+### Time visualization
+
+-   Crear un gráfico de líneas de las ventas a lo largo de los meses.
+
+<!-- -->
+
+-   Asignar un color diferente a cada región en las líneas.
+
+<!-- -->
+
+-   Agregar puntos al gráfico de líneas.
+
+<!-- -->
+
+-   Rotar las etiquetas del eje X.
+
+<!-- -->
+
+-   Resaltar solo la región North.
+
+```{r}
+sales$month <- factor(sales$month, levels = month.abb[1:12])
+
+ggplot(sales, aes(x = month, y = Sales)) + geom_line() + labs(x = NULL, y = "Sales") + theme_minimal() + ggtitle('Ventas vs meses del año  ') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.5))
+  
+
+```
+
+En este gráfico de lineas se observa las ventas a traves de los meses , donde se observa que las mejores ventas se pudieron lograr en los meses intermedios del año.
+
+```{r}
+sales$month <- factor(sales$month, levels = month.abb[1:12])
+
+ggplot(sales, aes(x = month, y = Sales, group = region )) + geom_line() + labs(x = NULL, y = "Sales") + theme_minimal() + ggtitle('Distribución de las ventas junto a los meses del año segun su región') + theme_bw()+ theme(plot.title = element_text(hjust = 0.5))
+ 
+```
+
+En esta gráfico se añadio las ventas a traves de los meses separandolo por las regiones, permitiendo un anánilisis por región, donde podemos no podemos observar casi nada ya que hace falta añadirle colores e identificar que linea le pertenece cada región.
+
+```{r}
+sales$month <- factor(sales$month, levels = month.abb[1:12])
+
+ggplot(sales, aes(x = month, y = Sales, color = region, group = region)) +
+geom_line(linewidth = 0.8) + geom_point(size = 2) +labs(title = "Sales by Month and Region", x = NULL, y = "Sales",color = "Region") +theme_minimal()
+
+```
+
+En este gráfico mejor que el anterior podemos porfin observar que las mejores ventas a traves del año la tiene la región del norte con el pico más alto en julio, y las peores ventas se ven reflejdas en oeste donde el pico más bajo de todas las ventas se ve en enero.
+
+```{r}
+ggplot(sales, aes(x = month, y = Sales,color=region,  group = region)) +geom_line() +labs(x = NULL, y = "Sales") +theme_minimal() + theme(axis.text.x = element_text(angle = 45, hjust = 1)) + labs(title = "Sales by Month and Region")
+```
+
+En este gráfico el unico cambio que hay es en el estilo de las etiquetas ya que se rotan el angulo de las etiquetas permitiendo que se vea con más claridad y estilo, se gira un total de 45 grados con la función angle=() y hjust=().
+
+```{r}
+ggplot(sales, aes(x = month, y = Sales, color= region,  group = region)) +
+  geom_line(color = "grey80") +
+  geom_line(data = subset(sales, region == "North"), color = "#378ADD", linewidth = 1.2) +
+  labs(x = NULL, y = "Sales") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 15, hjust = 1)) + labs(title = "Sales by Month and Region")
+```
+
+En este ultimo gráfico lo que se hace es resaltar la región con mejores ventas la cual es la norte, y se resalta con un color azul oscuro y con la función linewidth=() para que la linea se más ancha que las otras.
+
+### Distribution plots
+
+-   Crear un boxplot de ventas por región.
+
+<!-- -->
+
+-   Crear un histograma del gasto en marketing.
+
+```{r}
+ggplot(sales, aes(Sales,region)) + geom_boxplot() + ggtitle('ventas segun la región  ') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.5)) 
+```
+
+En este gráfico de dispersión de boxplot se compara de nuevo las ventas según las regiones, podemos seguir concluyendo que las mejores ventas estan en norte por donde se ubican los cuartiles y los datos atípicos y las peores regiones son el oeste y el este.
+
+```{r}
+ggplot(sales) + geom_histogram(aes(marketing_spend)) + ggtitle('Distribución del marketing_spend') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.5))
+```
+
+En este histograma se observa cómo se distribuye el gasto en marketing. Los datos muestran que la inversión se reparte de forma bastante equilibrada, lo que sugiere que el presupuesto de marketing cambia de manera constante entre los diferentes meses y regiones.
+
+### Faceting
+
+-   Crear gráficos de líneas separados por región.
+
+<!-- -->
+
+-   Usar facet_wrap().
+
+<!-- -->
+
+-   Crear un gráfico con múltiples estéticas:\
+    • eje x = gasto en marketing\
+    • eje y = ventas\
+    • color = región\
+    • tamaño = empleados\
+    • agregar línea de regresión\
+    • usar tema minimalista
+
+```{r}
+ggplot(sales) + aes(month, Sales ) +  facet_wrap(~region) + geom_point() +geom_line() + ggtitle('Ventas segun el mes y región  ') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.5))
+```
+
+En este gráfico de dispersión se puede analizar tres variables. las ventas según la región y los meses del año, y como se sigue diciendo la mejores región es el norte en un intervalo de junio a septiembre con los mejores picos de ventas y la peor región el oeste manteniendo ventas bajas durante todo el año.
+
+```{r}
+ggplot(sales, aes(marketing_spend, Sales,color = region,size = employees)) +geom_point() + geom_smooth(method = "lm", se = FALSE) +theme_minimal() + ggtitle('Dispersión de las ventas segun su marketing, región y segun sus empleados') + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))
+
+
+```
+
+En el ultimo gráfico se analiza las cuatro variables , donde se agrega como puntos los empleados viendo que los empleados tambien es un facor que ayuda al aumento de las ventas junto al costo de marketing demostrando por que el norte es la mejor región, por tener más empleados y marketing.
+
+## Exercises with Kaggle Dataset (Customer Churn)
+
+```{r}
+churn <- data.frame(
+  tenure = c(1,5,10,12,24,36,48,60,72,3,6,9,15,18,30,42,54,66,70,8),
+  monthly_charges = c(70,75,80,85,90,95,100,105,110,65,72,78,82,88,92,98,102,108,112,76),
+  total_charges = c(70,375,800,1020,2160,3420,4800,6300,7920,195,432,702,1230,1584,2760,4116,5508,7128,7840,608),
+  churn = rep(c("Yes","No"), 10),
+  contract = rep(c("Month-to-month","One year","Two year","Month-to-month"), 5),
+  internet_service = rep(c("DSL","Fiber optic","DSL","No"), 5)
+)
+```
+
+### Excercise
+
+-   Gráfico de dispersión: permanencia del cliente vs cargos mensuales.
+
+<!-- -->
+
+-   Colorear los puntos según abandono del cliente.
+
+<!-- -->
+
+-   Agregar línea de regresión.
+
+<!-- -->
+
+-   Usar tema minimalista.
+
+<!-- -->
+
+-   Agregar título al gráfico.
+
+<!-- -->
+
+-   Boxplot de cargos mensuales según abandono del cliente.
+
+<!-- -->
+
+-   Histograma de la permanencia del cliente.
+
+<!-- -->
+
+-   Cambiar el número de intervalos del histograma.
+
+<!-- -->
+
+-   Gráfico de violín: cargos mensuales según tipo de contrato.
+
+<!-- -->
+
+-   Gráfico de densidad: cargos mensuales coloreados por abandono.
+
+<!-- -->
+
+-   Gráfico de barras: cantidad de clientes por contrato.
+
+<!-- -->
+
+-   Gráfico de barras rellenado por abandono.
+
+<!-- -->
+
+-   Gráfico de dispersión dividido por servicio de internet.
+
+<!-- -->
+
+-   Dividir el gráfico por tipo de contrato.
+
+<!-- -->
+
+-   Gráfico de líneas: promedio de cargos mensuales según permanencia.
+
+<!-- -->
+
+-   Gráfico de dispersión:\
+    • eje x = permanencia\
+    • eje y = cargos totales\
+    • color = abandono\
+    • tamaño = cargos mensuales
+
+<!-- -->
+
+-   Gráfico jitter: permanencia vs abandono.
+
+<!-- -->
+
+-   Agregar transparencia al gráfico de dispersión.
+
+<!-- -->
+
+-   Personalizar la posición de la leyenda.
+
+<!-- -->
+
+-   Crear una visualización estilo publicación.
+
+```{r}
+ggplot(churn) + geom_point(aes(x = tenure, y =monthly_charges)) + ggtitle("Tiempo de permanencia segun sus cargos mensuales") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))
+```
+
+Es un gráfico de dispersión que compara la permanencia de los clientes y los cargos mensuales, se observa otra vez una tendencia positiva o directamente proporcional donde los clientes con mayor permanencia tienen cargos mensuales altos.
+
+```{r}
+ggplot(churn) + aes(x=tenure, y=monthly_charges, color=churn) + geom_point() + ggtitle("Tiempo de permanencia segun sus cargos mensuales  junto segun abandonos del cliente ") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3)) 
+```
+
+En esta gráfica se implementa en los puntos un color que representa si los clientes abandonaron ,se puede observar que los clientes que abandonan tienden a concentrarse en permanencias bajas y cargos mensuales altos, lo que sugiere que los clientes nuevos con tarifas elevadas son más propensos a cancelar.
+
+```{r}
+ggplot(churn) + aes(x=tenure, y=monthly_charges, color=churn) + geom_point() + ggtitle("Tiempo de permanencia segun sus cargos mensuales  junto segun abandonos del cliente ") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3)) + geom_smooth() 
+```
+
+En este nuevo gráfico se agrega una linea de regresión que confirma que ambos grupos son directamente proporcional entre la permanencia y los cargos, pero don ciferencia entre las pendientes si cancelan o no cancelan.
+
+```{r}
+ggplot(churn) + aes(x=tenure, y=monthly_charges, color=churn) + geom_point() + theme_minimal() + ggtitle("monthly_charges vs tenure") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3)) 
+```
+
+aqui se le agrega de nuevo el theme_minimal para que se vea mejor el gráfico
+
+```{r}
+ggplot(churn) + aes(x=tenure, y=monthly_charges, color=churn) + geom_point() + ggtitle('monthly_charges vs tenure') + theme(plot.title = element_text(hjust = 0.3)) 
+```
+
+En este punto se debio agregar el titulo , el cual representa lo que se hace en el gráfico que es la comparación entre el tiempo de permanencia y los cargos mensuales
+
+```{r}
+ggplot(churn, aes(churn, monthly_charges)) + geom_boxplot() + ggtitle("monthly_charges vs tenure") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3)) 
+
+```
+
+En este diagrama de caja se compara la distribución de los cargos mensuales entre clientes que abandonaron y los que no. Se observa que los clientes que cancelaron el servicio presentan cargos mensuales más altos en promedio, lo que refuerza la idea de que el precio es un factor determinante en el abandono.
+
+```{r}
+ggplot(churn)+ geom_histogram(aes(tenure)) + ggtitle("Distribución de cancelación del cliente  ") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+```
+
+En este histograma se visualiza la distribución del tiempo de permanencia de los clientes. Se observa que hay una concentración de clientes con permanencias bajas, lo que indica que muchos clientes abandonan el servicio en los primeros meses.
+
+```{r}
+ggplot(churn, aes(tenure)) + geom_histogram(bins=5) + ggtitle("Distribución de cancelación del cliente  ") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))   
+```
+
+En este histograma con menos intervalos se simplifica la visualización, confirmando que la mayoría de los clientes tienen una permanencia corta y que el número de clientes disminuye a medida que aumenta el tiempo de permanencia.
+
+```{r}
+ggplot(churn) +  geom_violin(aes(monthly_charges, contract)) + ggtitle("cargos semanales segun su contrato") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+```
+
+En este gráfico de violín se compara la distribución de los cargos mensuales según el tipo de contrato. Se puede observar que los contratos mes a mes tienden a concentrar cargos más altos y con mayor variabilidad, mientras que los contratos de uno o dos años presentan distribuciones más estables.
+
+```{r}
+ggplot(churn, aes(monthly_charges, fill = churn)) + geom_density(alpha=0.5) + ggtitle("cargos mensuales segun la densidad") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+
+```
+
+En este gráfico de densidad se visualiza la distribución de los cargos mensuales diferenciando entre clientes que abandonaron y los que no. Se observa que los clientes que cancelaron presentan una distribución desplazada hacia cargos más altos, confirmando que las tarifas elevadas están asociadas con mayor tasa de abandono.
+
+```{r}
+ggplot(churn) + geom_bar(aes(contract)) + ggtitle("distribución de los contratos ") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+```
+
+En este gráfico de barras se muestra la cantidad de clientes según su tipo de contrato. Se observa que el contrato mes a mes es el más común, lo que indica una preferencia por la flexibilidad sobre los compromisos a largo plazo.
+
+```{r}
+ggplot(churn) + geom_bar(aes(contract, fill=churn)) + ggtitle("grafico de los contratos  ") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+```
+
+En este gráfico de barras apiladas se visualiza la proporción de abandono dentro de cada tipo de contrato. Se puede observar claramente que los contratos mes a mes tienen la mayor proporción de abandono, mientras que los contratos de dos años presentan la menor, lo que sugiere que los compromisos a largo plazo reducen significativamente la tasa de cancelación.
+
+```{r}
+ggplot(churn) +  geom_point(aes(tenure, monthly_charges)) + facet_wrap(~internet_service) + ggtitle("tiempo de permanencia segun los cargos mensuales teniendo encuenta su servicio de internet") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+```
+
+En este gráfico se separa el análisis por tipo de servicio de internet. Se puede observar que los clientes con fibra óptica tienden a tener cargos mensuales más altos y una mayor tasa de abandono en comparación con los clientes DSL o sin internet.
+
+```{r}
+ggplot(churn) +  geom_point(aes(tenure, monthly_charges)) + facet_wrap(~contract) + ggtitle("tiempo de permanencia segun los cargos mensuales teniendo encuenta su contrato ") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))   
+```
+
+En este gráfico facetado por contrato se confirma que los clientes con contrato mes a mes presentan mayor dispersión en sus datos y mayor variabilidad en permanencia y cargos, mientras que los contratos anuales muestran patrones más estables.
+
+```{r}
+ggplot(churn) + geom_line(aes(monthly_charges, tenure)) + ggtitle("tiempo de permanencia segun sus cargos mensuales") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+```
+
+En este gráfico de líneas se visualiza la evolución de los cargos mensuales según el tiempo de permanencia. Se observa una tendencia creciente, donde los clientes más antiguos acumulan tarifas más altas a lo largo del tiempo.
+
+```{r}
+ggplot(churn) + geom_point(aes(tenure,total_charges, color=churn, size=monthly_charges)) + ggtitle("cargos totales  segun su tiempo de permanencia teniendo encuenta sus cargos mensuales y cancelación de clientes ") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))   
+```
+
+En este gráfico de burbujas se combinan tres variables: la permanencia, los cargos totales y los cargos mensuales representados por el tamaño de los puntos, diferenciados por abandono. Se confirma que los clientes con mayor permanencia acumulan cargos totales más altos, y que el tamaño de las burbujas crece con el tiempo, reflejando el aumento progresivo de los cargos.
+
+```{r}
+ggplot(churn) + geom_jitter(aes(tenure, churn))  + ggtitle("tiempo de permanencia segun la cancelación de clientes") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3)) 
+
+```
+
+En este gráfico jitter se visualiza la distribución de la permanencia según si el cliente abandonó o no el servicio. Se puede observar que los clientes que cancelaron tienen permanencias más cortas en su mayoría, mientras que los clientes fieles presentan una distribución más amplia a lo largo del tiempo.
+
+```{r}
+ggplot(churn, aes(tenure, monthly_charges)) + geom_point(alpha=0.4) + ggtitle("tiempo de permanencia segun sus cargos mensuales") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+
+```
+
+En este gráfico se agrega transparencia a los puntos con alpha
+
+```{r}
+ggplot(churn, aes(tenure, monthly_charges, color = churn)) + geom_point() + theme(legend.position="bottom") + ggtitle("tiempo de permanencia segun sus cargos mensuales junto a su tiempo de permanencia") + theme_minimal()+ theme(plot.title = element_text(hjust = 0.3))  
+```
+
+En este gráfico se puede ver que a medida que los clientes llevan más tiempo en el servicio, sus cargos mensuales son más altos. Los clientes que cancelaron tienden a pagar un poco más que los que no cancelaron.
+
+```{r}
+ggplot(churn, aes(tenure, monthly_charges, color = churn)) +geom_point(size=3) +geom_smooth(method="lm", se=FALSE) +theme_minimal() +labs(title="Customer Churn Analysis",x="Tenure", y="Monthly Charges")
+
+```
+
+En este gráfico se agregan líneas de tendencia para cada grupo, confirmando que tanto los clientes que cancelaron como los que no tienen un comportamiento muy similar. Esto indica que el tiempo de permanencia y los cargos mensuales solos no son suficientes para determinar si un cliente va a cancelar o no.
+
+## Excercise. ggplot2 Lab: Telco Customer Churn(Kaggle Dataset)
+
+```{r}
+library(readr)
+library(tidyverse)
+churn <- read_csv("WA_Fn-UseC_-Telco-Customer-Churn.csv")
+churn$Churn <- as.factor(churn$Churn)
+churn$Contract <- as.factor(churn$Contract)
+churn$InternetService <- as.factor(churn$InternetService)
+```
+
+### Load data create factors
+
+-   Graficar la distribución de la permanencia del cliente.
+
+<!-- -->
+
+-   Graficar la distribución de los cargos mensuales.
+
+<!-- -->
+
+-   Graficar la distribución de los cargos totales.
+
+<!-- -->
+
+-   Gráfico de barras: proporción de abandono.
+
+<!-- -->
+
+-   Boxplot: cargos mensuales vs abandono.
+
+<!-- -->
+
+-   Gráfico de densidad: cargos mensuales según abandono.
+
+<!-- -->
+
+-   Abandono según tipo de contrato.
+
+<!-- -->
+
+-   Abandono según servicio de internet.
+
+<!-- -->
+
+-   Cargos vs permanencia.
+
+<!-- -->
+
+-   Cargos vs permanencia coloreado por abandono.
+
+<!-- -->
+
+-   Agregar línea de regresión.
+
+<!-- -->
+
+-   Dividir el gráfico por contrato.
+
+<!-- -->
+
+-   Dividir el gráfico por servicio de internet.
+
+<!-- -->
+
+-   Gráfico de burbujas.
+
+<!-- -->
+
+-   Gráfico estilo publicación.
+
+```{r}
+ggplot(churn, aes(tenure)) + geom_histogram(bins = 30)  +  ggtitle("Distribución del Tiempo de Permanencia") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))  
+```
+
+En este histograma se puede ver que muchos clientes llevan poco tiempo en el servicio y otro grupo lleva bastante tiempo, lo que indica que hay clientes nuevos y clientes muy fieles.
+
+```{r}
+ggplot(churn, aes(MonthlyCharges)) + geom_histogram(bins = 30) + ggtitle("Distribución de Cargos Totales") +  theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+
+```
+
+En este histograma se observa que la mayoría de los clientes pagan tarifas bajas y pocos pagan tarifas muy altas, lo que muestra que hay diferentes planes disponibles.
+
+```{r}
+ggplot(churn, aes(TotalCharges)) + geom_histogram(bins = 30) + ggtitle("Proporción de Clientes con Churn") +theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+```
+
+En este histograma se ve que la mayoría de los clientes tienen cargos totales bajos, lo que tiene sentido ya que muchos llevan poco tiempo en el servicio.
+
+```{r}
+ggplot(churn, aes(Churn)) + 
+  geom_bar() + 
+  ggtitle("Distribución de Clientes según Churn") +
+  theme_minimal() + 
+  theme(plot.title = element_text(hjust = 0.3))
+
+```
+
+En este gráfico se puede ver que la mayoría de los clientes no han cancelado el servicio, aunque sí hay gente que sí lo hizo.
+
+```{r}
+ggplot(churn, aes(Churn, MonthlyCharges)) + geom_boxplot() + ggtitle("Cargos Mensuales según Churn") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+
+```
+
+En este diagrama de caja se observa que los clientes que cancelaron pagaban mensualmente más que los que no cancelaron, lo que puede ser una razón para abandonar el servicio.
+
+```{r}
+ggplot(churn, aes(MonthlyCharges, fill = Churn)) + geom_density(alpha = 0.4) + ggtitle("Densidad de Cargos Mensuales por Churn") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+
+
+```
+
+En este gráfico se puede ver que los clientes que cancelaron tienden a pagar tarifas más altas, mientras que los que siguen en el servicio pagan tarifas más bajas.
+
+```{r}
+ggplot(churn, aes(Contract, fill = Churn)) + geom_bar(position = "fill") +
+  ggtitle("Proporción de Churn por Tipo de Contrato") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+
+
+    
+```
+
+En este gráfico se observa que los clientes con contrato mes a mes cancelan más, mientras que los que tienen contratos de uno o dos años cancelan mucho menos.
+
+```{r}
+ggplot(churn, aes(InternetService, fill = Churn)) +
+ geom_bar(position = "fill") + ggtitle("Proporción de Churn por Servicio de Internet") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+```
+
+En este gráfico se ve que los clientes con fibra óptica cancelan más que los demás, posiblemente porque pagan tarifas más altas.
+
+```{r}
+ggplot(churn, aes(tenure, MonthlyCharges)) +
+ geom_point(alpha = 0.4) + ggtitle("Cargos Mensuales vs Tiempo de Permanencia") + theme_minimal() +  theme(plot.title = element_text(hjust = 0.3))
+
+```
+
+En este gráfico se puede ver que a mayor tiempo en el servicio, mayor es el cargo mensual del cliente.
+
+```{r}
+ggplot(churn, aes(tenure, MonthlyCharges, color = Churn)) + geom_point(alpha =0.4) + ggtitle("Cargos Mensuales vs Permanencia por Churn") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+
+```
+
+En este gráfico se observa que los clientes que cancelaron tienden a tener cargos altos y poco tiempo en el servicio, mientras que los que no cancelaron están distribuidos en todos los rangos de permanencia.
+
+```{r}
+ggplot(churn, aes(tenure, MonthlyCharges, color = Churn)) + geom_point(alpha = 0.4) + geom_smooth(method = "lm") + ggtitle("Regresión de Cargos Mensuales vs Permanencia") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+```
+
+En este gráfico se agregan líneas de tendencia para cada grupo, confirmando que tanto los que cancelaron como los que no tienen una relación positiva entre permanencia y cargos mensuales.
+
+```{r}
+ggplot(churn, aes(tenure, MonthlyCharges)) + geom_point(alpha = 0.4) + facet_wrap(~Contract) + ggtitle("Cargos vs Permanencia por Tipo de Contrato") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+
+```
+
+En este gráfico separado por contrato se ve que los clientes mes a mes tienen permanencias más cortas y mayor variabilidad, mientras que los de contratos largos son más estables.
+
+```{r}
+ggplot(churn, aes(tenure, MonthlyCharges)) + geom_point(alpha = 0.4) + facet_wrap(~InternetService) + ggtitle("Cargos vs Permanencia por Servicio de Internet") +theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+```
+
+En este gráfico separado por servicio de internet se confirma que los clientes con fibra óptica pagan más en todos los niveles de permanencia comparado con los demás servicios.
+
+```{r}
+ggplot(churn, aes(tenure, TotalCharges,size = MonthlyCharges,color = Churn)) + geom_point(alpha = 0.6)  + ggtitle("Cargos Totales vs Permanencia (Burbuja por Cargo Mensual)") + theme_minimal() + theme(plot.title = element_text(hjust = 0.3))
+
+```
+
+En este gráfico se combinan varias variables a la vez. Se puede ver que los clientes más antiguos acumulan más cargos totales y que las burbujas más grandes, que representan tarifas altas, se concentran en los clientes que cancelaron.
+
+```{r}
+ggplot(churn, aes(tenure, MonthlyCharges, color = Churn)) +
+ geom_point(alpha = 0.4) +
+ geom_smooth(se = FALSE) +
+ theme_minimal() +
+ labs(title = "Customer Churn Analysis",
+ x = "Customer Tenure",
+ y = "Monthly Charges")
+```
+
+En este gráfico se presenta de forma clara la relación entre permanencia y cargos mensuales para cada grupo. Se puede concluir que los clientes que cancelaron tienden a pagar más desde el principio, mientras que los que permanecen muestran un aumento más gradual en sus tarifas.
